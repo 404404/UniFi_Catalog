@@ -49,8 +49,8 @@ class CatalogTests(unittest.TestCase):
             "evidence_id": evidence_id,
         })
 
-    def test_catalog_has_twenty_one_canonical_models(self):
-        self.assertEqual(len(self.models), 21)
+    def test_catalog_has_twenty_two_canonical_models(self):
+        self.assertEqual(len(self.models), 22)
         self.assertEqual(
             [model["canonical_sku"] for model in self.models],
             sorted((model["canonical_sku"] for model in self.models), key=str.lower),
@@ -135,7 +135,6 @@ class CatalogTests(unittest.TestCase):
     def test_qualified_runtime_aliases_resolve_to_exact_skus(self):
         cases = (
             ("udw.json", "api_model", "UniFi Dream Wall"),
-            ("udw.json", "ssh_model", "Annapurna Labs Alpine V2 UBNT"),
             ("udw.json", "sysid", "0xea2a"),
             ("ucg-max.json", "api_model", "UCG Max"),
             ("ucg-max.json", "ssh_model", "Qualcomm Technologies, Inc. IPQ5332/AP-MI03.1"),
@@ -145,6 +144,42 @@ class CatalogTests(unittest.TestCase):
             with self.subTest(identifier_type=identifier_type, value=value):
                 model = self.model(filename)
                 self.assertIs(resolve_model([model], value, identifier_type=identifier_type), model)
+
+    def test_udm_se_runtime_identity_and_legacy_code_are_typed(self):
+        model = self.model("udm-se.json")
+        self.assertEqual((model["schema_version"], model["device_type"]), (1, "gateway"))
+        self.assertIs(resolve_model([model], "UniFi Dream Machine PRO SE", identifier_type="api_model"), model)
+        self.assertIs(resolve_model([model], "0xea2c", identifier_type="sysid"), model)
+        self.assertIs(resolve_model([model], "UniFi Dream Machine SE", identifier_type="ssh_model"), model)
+        self.assertIsNone(resolve_model([model], "UDMPROSE", identifier_type="api_model"))
+        evidence = self.runtime["runtime-udm-se-controller-identity-20261129"]
+        self.assertEqual(evidence["supports"]["legacy_model"], "UDMPROSE")
+
+    def test_udm_se_physical_topology_poe_power_and_storage(self):
+        model = self.model("udm-se.json")
+        ports = {item["index"]: item for item in model["ports"]["items"]}
+        self.assertEqual(sorted(ports), list(range(1, 12)))
+        self.assertEqual(sum(item["connector"] == "rj45" for item in ports.values()), 9)
+        self.assertEqual(sum(item["connector"] == "sfp_plus" for item in ports.values()), 2)
+        for index in (1, 2):
+            self.assertEqual((ports[index]["poe_standard"], ports[index]["poe_max_power_w"]), ("poe+", 30))
+        for index in range(3, 9):
+            self.assertEqual((ports[index]["poe_standard"], ports[index]["poe_max_power_w"]), ("poe", 15.4))
+        self.assertEqual(model["power"]["source_type"], "integrated_ac_with_dc_backup")
+        self.assertEqual(model["power"]["absolute_max_poe_budget_w"], 180)
+        hdd_bays = [item for item in model["storage"]["items"] if item["type"] == "hdd"]
+        self.assertEqual(len(hdd_bays), 1)
+        self.assertEqual(hdd_bays[0]["default_presence"], "unknown")
+        self.assertEqual(model["fans"], {"status": "unknown", "count": None})
+
+    def test_shared_device_tree_platform_string_is_not_a_verified_udw_alias(self):
+        platform_model = "Annapurna Labs Alpine V2 UBNT"
+        udw = self.model("udw.json")
+        udm_se = self.model("udm-se.json")
+        self.assertEqual(udw["runtime_identifiers"]["ssh_model"][0]["status"], "candidate")
+        self.assertIsNone(resolve_model([udw, udm_se], platform_model, identifier_type="ssh_model"))
+        self.assertIs(resolve_model([udw, udm_se], "UniFi Dream Wall", identifier_type="api_model"), udw)
+        self.assertIs(resolve_model([udw, udm_se], "UniFi Dream Machine PRO SE", identifier_type="api_model"), udm_se)
 
     def test_udw_physical_port_topology_and_unknown_roles_are_explicit(self):
         model = self.model("udw.json")

@@ -6,5 +6,5 @@
     "ssh_model": "Annapurna Labs Alpine V2 UBNT"
   },
   "observed_on": "2026-08-31",
-  "source_note": "Sanitized qualified SSH identity observation; exact model field only, raw transcript omitted."
+  "source_note": "This is the generic /proc/device-tree/model platform string also observed on UDM-SE. Retained as candidate evidence only; it must not uniquely resolve UDW. Raw transcript omitted."
 }

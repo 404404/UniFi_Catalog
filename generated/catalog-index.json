@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "model_count": 21,
+  "model_count": 22,
   "models": [
     {
       "canonical_sku": "U6-Enterprise-IW",
@@ -165,6 +165,37 @@
       }
     },
     {
+      "canonical_sku": "UDM-SE",
+      "display_name": "Dream Machine Special Edition",
+      "device_type": "gateway",
+      "model_schema_version": 1,
+      "source_file": "models/udm-se.json",
+      "port_count": 11,
+      "ports_complete": true,
+      "dc_output_count": 0,
+      "dc_outputs_complete": false,
+      "dc_power_rail_ids": [],
+      "storage_complete": true,
+      "fan_status": "unknown",
+      "absolute_max_poe_budget_w": 180,
+      "power_profile_count": 1,
+      "verified_power_profile_ids": [
+        "ac-mains"
+      ],
+      "verified_runtime_identifiers": {
+        "api_model": [
+          "UniFi Dream Machine PRO SE"
+        ],
+        "legacy_model": [],
+        "sysid": [
+          "0xea2c"
+        ],
+        "ssh_model": [
+          "UniFi Dream Machine SE"
+        ]
+      }
+    },
+    {
       "canonical_sku": "UDW",
       "display_name": "Dream Wall",
       "device_type": "gateway",
@@ -190,9 +221,7 @@
         "sysid": [
           "0xea2a"
         ],
-        "ssh_model": [
-          "Annapurna Labs Alpine V2 UBNT"
-        ]
+        "ssh_model": []
       }
     },
     {

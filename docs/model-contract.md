@@ -8,7 +8,7 @@ The contract separates:
 * qualified device-local static facts: an explicitly bound model field may be established by sanitized qualified_runtime_static evidence;
 * official static hardware facts: processor description when officially
   documented, physical Ethernet ports, static maximum speed, PoE direction and
-  limits, storage capability and power capability;
+  limits, storage capability (including HDD bays), and power capability;
 * runtime identifier evidence: `api_model`, `sysid` and `ssh_model` aliases,
   each explicitly `candidate` or `verified`;
 * runtime operational state: deliberately absent from this repository.

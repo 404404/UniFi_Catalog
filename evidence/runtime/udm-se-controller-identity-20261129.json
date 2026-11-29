@@ -1,0 +1,12 @@
+{
+  "id": "runtime-udm-se-controller-identity-20261129",
+  "kind": "qualified_controller",
+  "canonical_sku": "UDM-SE",
+  "supports": {
+    "api_model": "UniFi Dream Machine PRO SE",
+    "legacy_model": "UDMPROSE",
+    "sysid": "0xea2c"
+  },
+  "observed_on": "2026-11-29",
+  "source_note": "Sanitized live Controller observations: Integration API device model repeated identically across two GET observations; Legacy stat/device returned model UDMPROSE and numeric sysid 59948 in two observations (represented in Catalog's hexadecimal sysid convention as 0xea2c). One online UDM-SE candidate was present; no UCG Max record remained. IDs, addresses, names, MAC and serial values omitted."
+}
