@@ -1,0 +1,10 @@
+{
+  "id": "runtime-udm-se-ssh-identity-20261129",
+  "kind": "qualified_ssh",
+  "canonical_sku": "UDM-SE",
+  "supports": {
+    "ssh_model": "UniFi Dream Machine SE"
+  },
+  "observed_on": "2026-11-29",
+  "source_note": "Strict host-key validated read-only SSH observation; ubnt-device-info model returned the exact value twice. The generic device-tree board string was intentionally excluded because it is shared with UDW."
+}

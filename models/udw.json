@@ -35,7 +35,7 @@
     "ssh_model": [
       {
         "value": "Annapurna Labs Alpine V2 UBNT",
-        "status": "verified",
+        "status": "candidate",
         "provenance": "qualified_ssh",
         "evidence_id": "runtime-udw-ssh-identity-20260831"
       }

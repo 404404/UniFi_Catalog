@@ -401,6 +401,7 @@
             "emmc",
             "ssd",
             "sata_ssd",
+            "hdd",
             "nvme",
             "microsd",
             "tf",

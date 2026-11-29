@@ -1,0 +1,34 @@
+{
+  "id": "official-udm-se-techspecs-20261129",
+  "kind": "official_spec",
+  "canonical_sku": "UDM-SE",
+  "sources": [
+    {
+      "url": "https://techspecs.ui.com/unifi/cloud-gateways/udm-se?s=sg",
+      "publisher": "Ubiquiti",
+      "title": "Dream Machine Special Edition - Tech Specs",
+      "retrieved_on": "2026-11-29",
+      "evidence_note": "Official model identity, physical port layout, default WAN port count, PoE classes and total budget, internal AC/DC PSU, AC input, USP-RPS DC input, onboard eMMC/SSD, HDD bay, and CPU core/clock specifications."
+    },
+    {
+      "url": "https://dl.ui.com/ds/udm_se_ds.pdf",
+      "publisher": "Ubiquiti",
+      "title": "UDM-SE Datasheet",
+      "retrieved_on": "2026-11-29",
+      "evidence_note": "Datasheet corroborates 8 LAN GbE RJ45, 1 WAN 2.5 GbE RJ45, two 10G SFP+ (one LAN and one WAN), six PoE and two PoE+ ports, power, and storage specifications."
+    }
+  ],
+  "fields_supported": [
+    "canonical_sku",
+    "display_name",
+    "ports.topology",
+    "ports.max_speed_mbps",
+    "ports.roles",
+    "ports.poe",
+    "storage",
+    "power",
+    "power_profiles",
+    "power.absolute_max_poe_budget_w"
+  ],
+  "notes": "Static capabilities only. The official page specifies one default 10G SFP+ WAN but does not unambiguously bind the WAN role to SFP+ index 10 or 11; both are modeled as role-capable without asserting a default index. Controller port_idx is kept separate from the current WAN configuration. The 3.5-inch HDD bay is a user slot with installed presence unknown. Vendor documents do not establish fan count. The 240W internal PSU rating and 180W PoE budget are static capacity, not runtime power telemetry."
+}

@@ -112,6 +112,13 @@ UAP-AC-M, UAP-IW-HD, U6-IW, U6-Enterprise-IW, and U6-Mesh. The requested
 运行时 matrix 见 [`docs/runtime-identifier-matrix.md`](docs/runtime-identifier-matrix.md)。在没有合格真实观察时保留 UNKNOWN，不用文件名或已有
 profile ID 猜测。
 
+UDM-SE is an additional Schema V1 gateway model in the Schema V2 bundle. The
+previously verified UDW SSH value `Annapurna Labs Alpine V2 UBNT` is a shared
+device-tree platform string also observed on UDM-SE, so it is now candidate
+only and cannot uniquely resolve a model. UDM-SE's `UDMPROSE` value remains
+typed as `legacy_model` evidence and is not mislabeled as an Integration API
+`api_model` alias.
+
 ## Adding a model / 添加模型流程
 
 1. Confirm the exact official SKU and normalized filename.
