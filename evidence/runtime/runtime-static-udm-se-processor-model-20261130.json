@@ -1,0 +1,11 @@
+{
+  "id": "runtime-static-udm-se-processor-model-20261130",
+  "kind": "qualified_runtime_static",
+  "canonical_sku": "UDM-SE",
+  "field_path": "processor.model",
+  "observed_value": "Annapurna AL324",
+  "source_class": "operator_attestation",
+  "qualification_state": "verified",
+  "observed_on": "2026-11-30",
+  "source_note": "The operator identified the CPU in the deployed RS820+ UDM SE as Annapurna AL324. This model-fact attestation is bound to UDM-SE; it is not a runtime resolver alias."
+}

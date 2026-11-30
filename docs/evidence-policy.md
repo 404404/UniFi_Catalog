@@ -14,7 +14,9 @@ alias value, and its canonical SKU must equal the owning model SKU.
 A sanitized qualified_runtime_static record may establish only an explicitly
 allowed model field, currently processor.model, when its field path, observed
 value, canonical SKU and qualification_state=verified bind to the maintained
-model. Static evidence never becomes a runtime resolver alias.
+model. Its source must be a device_local_log or an explicit operator_attestation;
+the evidence note must identify which source was used. Static evidence never
+becomes a runtime resolver alias.
 
 The authoritative Python secret scanner is used by local validation and CI and
 fails closed if it cannot scan. evidence/runtime may contain only sanitized

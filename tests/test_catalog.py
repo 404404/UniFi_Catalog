@@ -155,6 +155,18 @@ class CatalogTests(unittest.TestCase):
         evidence = self.runtime["runtime-udm-se-controller-identity-20261129"]
         self.assertEqual(evidence["supports"]["legacy_model"], "UDMPROSE")
 
+    def test_udm_se_processor_model_is_bound_to_operator_attestation(self):
+        model = self.model("udm-se.json")
+        processor = model["processor"]
+        self.assertEqual(processor["model"], "Annapurna AL324")
+        self.assertEqual((processor["architecture"], processor["cores"], processor["clock_mhz"]), ("ARM Cortex-A57", 4, 1700))
+        evidence = self.runtime[processor["model_evidence_ids"][0]]
+        self.assertEqual(evidence["canonical_sku"], "UDM-SE")
+        self.assertEqual(evidence["field_path"], "processor.model")
+        self.assertEqual(evidence["source_class"], "operator_attestation")
+        self.assertEqual(evidence["observed_value"], processor["model"])
+        self.assertEqual(evidence["qualification_state"], "verified")
+
     def test_udm_se_physical_topology_poe_power_and_storage(self):
         model = self.model("udm-se.json")
         ports = {item["index"]: item for item in model["ports"]["items"]}

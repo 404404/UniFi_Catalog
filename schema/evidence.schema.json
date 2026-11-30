@@ -224,7 +224,8 @@
         "observed_value": {},
         "source_class": {
           "enum": [
-            "device_local_log"
+            "device_local_log",
+            "operator_attestation"
           ]
         },
         "qualification_state": {
