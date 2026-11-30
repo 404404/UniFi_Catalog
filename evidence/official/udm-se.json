@@ -28,7 +28,10 @@
     "storage",
     "power",
     "power_profiles",
-    "power.absolute_max_poe_budget_w"
+    "power.absolute_max_poe_budget_w",
+    "processor.architecture",
+    "processor.cores",
+    "processor.clock_mhz"
   ],
-  "notes": "Static capabilities only. The official page specifies one default 10G SFP+ WAN but does not unambiguously bind the WAN role to SFP+ index 10 or 11; both are modeled as role-capable without asserting a default index. Controller port_idx is kept separate from the current WAN configuration. The 3.5-inch HDD bay is a user slot with installed presence unknown. Vendor documents do not establish fan count. The 240W internal PSU rating and 180W PoE budget are static capacity, not runtime power telemetry."
+  "notes": "Static capabilities only. The official page specifies one default 10G SFP+ WAN but does not unambiguously bind the WAN role to SFP+ index 10 or 11; both are modeled as role-capable without asserting a default index. Controller port_idx is kept separate from the current WAN configuration. The 3.5-inch HDD bay is a user slot with installed presence unknown. Vendor documents do not establish fan count. The 240W internal PSU rating and 180W PoE budget are static capacity, not runtime power telemetry. The exact AL324 model identifier is qualified separately from the operator-provided device-local observation."
 }

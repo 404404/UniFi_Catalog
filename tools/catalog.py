@@ -131,7 +131,7 @@ def validate_runtime_evidence(evidence: dict[str, Any]) -> None:
     else:
         _keys(evidence, {"id", "kind", "canonical_sku", "field_path", "observed_value", "source_class", "qualification_state", "observed_on"}, {"source_note"}, "qualified static evidence")
         _require(evidence["field_path"] in STATIC_FIELD_PATHS, f"qualified static evidence: field path is not allowed: {evidence['field_path']}")
-        _require(evidence["source_class"] == "device_local_log", "qualified static evidence: invalid source_class")
+        _require(evidence["source_class"] in {"device_local_log", "operator_attestation"}, "qualified static evidence: invalid source_class")
         _require(evidence["qualification_state"] in {"candidate", "verified"}, "qualified static evidence: invalid qualification_state")
         _require(evidence["observed_value"] is None or isinstance(evidence["observed_value"], (str, int, float, bool)), "qualified static evidence: observed_value must be scalar")
     source_note = evidence.get("source_note")
